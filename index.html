@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#2C2410"/>
+<title>Trigal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --brown-dark:#2C2410;
+  --brown-mid:#5C4A1E;
+  --gold:#8B7A3E;
+  --gold-light:#C4AA5C;
+  --gold-pale:#E8D9A0;
+  --cream:#F5F0E4;
+  --cream-dark:#EDE4D0;
+  --txt:#2C2410;
+  --mut:#7A6840;
+  --card:#FFFDF7;
+  --bdr:rgba(139,122,62,0.15);
+}
+html,body{min-height:100%;background:var(--cream)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--txt)}
+.app{max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--cream)}
+
+/* HEADER */
+.header{
+  background:var(--brown-dark);
+  padding:40px 24px 28px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+}
+.logo-wrap{
+  width:96px;height:96px;border-radius:50%;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;overflow:hidden;
+  border:2.5px solid var(--gold);
+  box-shadow:0 0 0 6px rgba(196,170,92,.12);
+}
+.logo-wrap img{width:82px;height:82px;object-fit:contain}
+.brand-name{
+  font-size:30px;font-weight:700;
+  color:var(--gold-pale);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+.brand-sub{font-size:11px;color:rgba(232,217,160,.45);letter-spacing:1.2px;text-transform:uppercase}
+
+/* TIME BAR */
+.time-bar{
+  background:rgba(255,255,255,.05);
+  border:0.5px solid rgba(196,170,92,.2);
+  border-radius:10px;margin:16px 0 0;
+  padding:10px 16px;display:flex;justify-content:space-between;align-items:center;
+}
+.time-lbl{font-size:11px;color:rgba(232,217,160,.4);letter-spacing:.5px;text-transform:uppercase}
+.time-val{font-size:14px;font-weight:600;color:rgba(232,217,160,.8)}
+
+/* DATE STRIP */
+.date-strip{
+  padding:14px 20px 6px;
+  text-align:center;
+  font-size:13px;color:var(--mut);
+}
+
+/* MODULES */
+.modules{padding:8px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.slbl{
+  font-size:10px;font-weight:600;letter-spacing:1.1px;
+  text-transform:uppercase;color:var(--gold);
+  margin:10px 0 4px 2px;
+  display:flex;align-items:center;gap:8px;
+}
+.slbl::after{content:'';flex:1;height:0.5px;background:var(--bdr)}
+
+/* MODULE CARD */
+.mod{
+  background:var(--card);
+  border:0.5px solid var(--bdr);
+  border-radius:16px;
+  padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:all .15s;
+  text-decoration:none;color:inherit;
+  position:relative;overflow:hidden;
+}
+.mod::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold-light);border-radius:0 2px 2px 0;
+  opacity:0;transition:opacity .15s;
+}
+.mod:active{transform:scale(.97)}
+.mod:active::before{opacity:1}
+
+/* PRIMARY MODULE */
+.mod.primary{
+  background:var(--brown-dark);
+  border-color:var(--gold);
+  border-width:0.5px;
+}
+.mod.primary .mname{color:var(--gold-pale)}
+.mod.primary .mdesc{color:rgba(232,217,160,.45)}
+.mod.primary .marr{color:rgba(196,170,92,.4)}
+.mod.primary::before{background:var(--gold-light)}
+
+/* SECONDARY MODULE */
+.mod.secondary{
+  background:var(--cream-dark);
+  border-color:rgba(139,122,62,.2);
+}
+
+/* SOON */
+.mod.soon{opacity:.5;cursor:default}
+.mod.soon:active{transform:none}
+
+.mico{
+  width:50px;height:50px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.minfo{flex:1;min-width:0}
+.mname{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.mdesc{font-size:12px;color:var(--mut);line-height:1.45}
+.marr{font-size:22px;color:var(--bdr);flex-shrink:0;font-weight:300}
+.stag{
+  font-size:10px;background:var(--cream);color:var(--mut);
+  border-radius:20px;padding:2px 9px;
+  border:0.5px solid var(--bdr);flex-shrink:0;
+}
+
+/* FOOTER */
+.footer{
+  padding:20px 16px 36px;text-align:center;
+  border-top:0.5px solid var(--bdr);margin-top:8px;
+}
+.footer-logo{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.5px;margin-bottom:3px}
+.footer-ver{font-size:10px;color:var(--mut)}
+
+/* DIVIDER */
+.divider{
+  height:0.5px;background:var(--bdr);margin:6px 0;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo-wrap">
+      <img src="data:image/jpeg;base64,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" alt="Trigal"/>
+    </div>
+    <div class="brand-name">Trigal</div>
+    <div class="brand-sub">Portal de sucursales</div>
+    <div class="time-bar">
+      <span class="time-lbl">Mendoza</span>
+      <span class="time-val" id="clock">--:--</span>
+    </div>
+  </div>
+
+  <div class="date-strip" id="dateTxt"></div>
+
+  <div class="modules">
+
+    <div class="slbl">Módulos activos</div>
+
+    <a class="mod primary" href="https://script.google.com/macros/s/AKfycbwbJmGf9ujdJcSETVGuq80rF0r78ijyKLf-Kjl64FtA5n9DqQZWt9_wC05gT6qP_2X_/exec" target="_blank">
+      <div class="mico" style="background:rgba(196,170,92,.1)">📁</div>
+      <div class="minfo">
+        <div class="mname">Documentos</div>
+        <div class="mdesc">Procedimientos, horarios, bromatología e higiene</div>
+      </div>
+      <div class="marr">›</div>
+    </a>
+
+    <a class="mod secondary" href="https://script.google.com/macros/s/AKfycbzkXBunUtyFj8rPqnAXw7OLVXWGZOswY54weeHDo0CniD1l_F2FzwZDDLxWYCNXqcJy/exec" target="_blank">
+      <div class="mico" style="background:rgba(139,122,62,.1)">🍞</div>
+      <div class="minfo">
+        <div class="mname">Catálogo de productos</div>
+        <div class="mdesc">Fichas, precios y fotos de todos los productos</div>
+      </div>
+      <div class="marr" style="color:var(--gold)">›</div>
+    </a>
+
+    <div class="slbl">Próximamente</div>
+
+    <div class="mod soon">
+      <div class="mico" style="background:rgba(139,122,62,.06)">🎨</div>
+      <div class="minfo">
+        <div class="mname">Identidad de marca</div>
+        <div class="mdesc">Logo, colores, uniformes y presentación del local</div>
+      </div>
+      <span class="stag">Próximamente</span>
+    </div>
+
+    <div class="mod soon">
+      <div class="mico" style="background:rgba(139,122,62,.06)">🤝</div>
+      <div class="minfo">
+        <div class="mname">Atención al cliente</div>
+        <div class="mdesc">Guión de venta y manejo de reclamos</div>
+      </div>
+      <span class="stag">Próximamente</span>
+    </div>
+
+    <div class="mod soon">
+      <div class="mico" style="background:rgba(139,122,62,.06)">🚨</div>
+      <div class="minfo">
+        <div class="mname">Emergencias</div>
+        <div class="mdesc">Robo, falla de equipo, accidente</div>
+      </div>
+      <span class="stag">Próximamente</span>
+    </div>
+
+    <div class="mod soon">
+      <div class="mico" style="background:rgba(139,122,62,.06)">👥</div>
+      <div class="minfo">
+        <div class="mname">Personal</div>
+        <div class="mdesc">Ingreso, capacitación y protocolos</div>
+      </div>
+      <span class="stag">Próximamente</span>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo">TRIGAL</div>
+    <div class="footer-ver" id="verTxt">v1.0</div>
+  </div>
+
+</div>
+
+<script>
+function pad(n){return String(n).padStart(2,'0')}
+function update(){
+  const now = new Date();
+  document.getElementById('clock').textContent = pad(now.getHours())+':'+pad(now.getMinutes());
+  const days   = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const greet  = now.getHours()<12?'Buenos días':now.getHours()<20?'Buenas tardes':'Buenas noches';
+  document.getElementById('dateTxt').textContent =
+    greet+' · '+days[now.getDay()]+' '+now.getDate()+' de '+months[now.getMonth()];
+  document.getElementById('verTxt').textContent =
+    'v1.0 · '+months[now.getMonth()]+' '+now.getFullYear();
+}
+update();
+setInterval(update, 30000);
+</script>
+</body>
+</html>
